@@ -1,0 +1,492 @@
+<!DOCTYPE html>
+<html lang="cs"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Nastavíme mobil</title>
+<meta name="claude:search" content="Česká aplikace, která seniory provede nastavením mobilního telefonu krok za krokem: písmo, zvuk, volání, nouze, podvody, internet, fotky a další. Člověk si vybere značku telefonu, otevře téma a odškrtává kroky, které si může nechat přečíst nahlas, nebo se zeptá AI poradce. Vypadá jako červený telefon s velkými bílými klávesami. Průvodce, návod, pomocník pro důchodce.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:wght@400;600;800&display=swap">
+<style>
+:root{color-scheme:light dark;--z:1;--bg:light-dark(#b81f2b,#4d0d14);--deep:light-dark(#8c121d,#33070c);--key:light-dark(#fff,#2b1a1c);--ink:light-dark(#1d1113,#fff3ef);--soft:light-dark(#5b484b,#d9c0bf);--line:light-dark(#d9cccd,#5a4144);--sun:#ffd23f;--done:light-dark(#dff0ff,#173a55);font-size:calc(19px*var(--z))}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:#fff;font:400 1rem/1.5 "Atkinson Hyperlegible Next",Verdana,sans-serif;overflow-x:clip}
+h1,h2,p,ol,ul{margin:0;padding:0}h1{font-size:clamp(1.6rem,5vw,2.1rem);line-height:1.1;font-weight:800;text-wrap:balance}h2{font-size:1.25rem;line-height:1.2}
+button,input,textarea,select{font:inherit;color:inherit}button,a{touch-action:manipulation}button{cursor:pointer}
+:focus-visible{outline:4px solid var(--sun);outline-offset:3px}h1:focus{outline:0}
+.in{max-width:1120px;margin:auto;padding-inline:16px}
+.key{background:var(--key);color:var(--ink);border:0;border-radius:16px;box-shadow:0 6px 0 var(--deep);text-decoration:none}
+.key:active{transform:translateY(4px);box-shadow:0 2px 0 var(--deep)}
+.go{background:var(--sun);color:#1d1113;font-weight:800;min-height:3.2rem;padding:.6rem 1.1rem}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+<style>
+header{background:var(--deep)}header .in{display:flex;flex-wrap:wrap;gap:10px;align-items:center;padding-block:10px}
+#home{color:#fff;font-weight:800;text-decoration:none;font-size:1.15rem;flex:1 1 auto;display:flex;align-items:center;gap:10px;min-height:48px}
+#home svg{width:44px;flex:none}
+#sizes{display:flex;gap:6px}#sizes button{width:48px;height:48px;border-radius:12px;border:2px solid #fff;background:none;color:#fff;font-weight:800;line-height:1}
+#sizes button[aria-pressed=true]{background:#fff;color:#8c121d}
+main{padding-block:22px 40px;min-height:70vh}
+</style>
+<header><div class="in">
+<a id="home" href="#start"><svg viewBox="0 0 64 40" aria-hidden="true"><path d="M4 22C4 2 60 2 60 22v8a4 4 0 0 1-4 4H46a4 4 0 0 1-4-4v-7c-5-3-15-3-20 0v7a4 4 0 0 1-4 4H8a4 4 0 0 1-4-4z" fill="#fff"/><path d="M8 30h10M46 30h10" stroke="#b81f2b" stroke-width="3" stroke-linecap="round"/></svg>Nastavíme mobil</a>
+<div id="sizes" role="group" aria-label="Velikost písma v této aplikaci"><button data-z="1" style="font-size:18px" aria-label="Běžné písmo">A</button><button data-z="1.2" style="font-size:24px" aria-label="Větší písmo">A</button><button data-z="1.45" style="font-size:31px" aria-label="Největší písmo">A</button></div>
+</div></header>
+<style>
+.start{display:grid;gap:22px}@media(min-width:900px){.start{grid-template-columns:minmax(0,5fr) minmax(0,7fr);align-items:start}}
+.lcd{background:var(--key);color:var(--ink);border-radius:20px;padding:18px;display:grid;gap:14px;box-shadow:inset 0 0 0 6px var(--deep)}
+.lcd label{font-weight:600;display:block}
+select,input,textarea{width:100%;min-height:3.1rem;border:2px solid var(--soft);border-radius:12px;background:var(--key);padding:.5rem .7rem}
+.bar{height:14px;border-radius:9px;background:var(--line);overflow:hidden}.bar i{display:block;height:100%;background:var(--bg)}:root[data-theme=dark] .bar i{background:var(--sun)}
+.pad{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(min(100%,8rem),1fr))}
+@media(min-width:600px){.pad{grid-template-columns:repeat(auto-fit,minmax(min(100%,9.5rem),1fr))}}
+.pad a{padding:12px 14px;min-height:6.6rem;display:flex;flex-direction:column;justify-content:space-between}
+.pad b{font-size:1.2rem;line-height:1.1;font-weight:800}.pad small,.row small{color:var(--soft);font-size:.84rem;line-height:1.25}
+.pad svg{width:2.1rem;height:2.1rem;stroke:var(--ink);fill:none;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.pad .top{display:flex;justify-content:space-between;align-items:center}.pad .top span{font-weight:800;font-size:1.05rem}
+.full{background:var(--done)}
+.list{display:grid;gap:13px;list-style:none;margin-top:18px}
+.row{display:flex;gap:14px;align-items:center;padding:14px 16px;min-height:4rem}.row span{flex:1;display:grid}.row b{line-height:1.2}
+.tick{flex:none;width:2.1rem;height:2.1rem;border:3px solid var(--soft);border-radius:50%;display:grid;place-items:center;font-weight:800}
+.on .tick{background:var(--ink);color:var(--key);border-color:var(--ink)}
+.back{display:inline-flex;align-items:center;min-height:48px;color:#fff;font-weight:600;text-underline-offset:4px}
+.lead{margin-top:10px;max-width:60ch}
+.sheet{background:var(--key);color:var(--ink);border-radius:20px;padding:16px;margin-top:18px;display:grid;gap:12px}
+.steps{list-style:none;display:grid;gap:10px}.steps button{width:100%;text-align:left;display:flex;gap:14px;border:2px solid var(--line);border-radius:14px;background:none;padding:13px 12px;line-height:1.55}
+.steps .on{background:var(--done);border-color:transparent}
+mark{background:var(--sun);color:#1d1113;border-radius:7px;padding:.08em .4em;font-weight:600;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+.hint{border-top:2px solid var(--line);padding-top:12px}.warn{background:var(--ink);color:var(--key);border-radius:14px;padding:13px 15px;font-weight:600}
+.acts{display:flex;flex-wrap:wrap;gap:14px;margin-top:20px}.acts>*{flex:1 1 13rem;min-height:3.4rem;padding:.7rem 1rem;font-weight:800;text-align:center;display:grid;place-items:center}
+.ai{display:none}.hasai .ai{display:block}a.ai,button.ai{padding:.8rem 1rem;font-weight:800;text-align:left;width:100%;border:3px solid var(--line)}
+.talk{display:grid;gap:12px;margin-top:18px}.talk p{white-space:pre-wrap;border-radius:18px;padding:14px 16px;max-width:46rem;overflow-wrap:anywhere}.talk .me{background:var(--sun);color:#1d1113;justify-self:end;font-weight:600}.talk .ans{background:var(--key);color:var(--ink);justify-self:start;line-height:1.65}
+.talk .plain{justify-self:start}.ask{display:grid;gap:12px;margin-top:18px}.ask label{font-weight:800}.ask textarea{color:var(--ink)}
+.sug{display:flex;flex-wrap:wrap;gap:12px;margin-top:16px}.sug button{padding:.6rem 1rem;min-height:3rem;text-align:left}
+.cols{display:grid;gap:14px}@media(min-width:760px){.cols{grid-template-columns:repeat(2,minmax(0,1fr))}.cols .w{grid-column:1/-1}}
+footer{background:var(--deep)}footer .in{padding-block:24px 34px;display:grid;gap:16px}
+.sos{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(min(100%,7.5rem),1fr))}.sos a{padding:10px 14px;line-height:1.2}.sos b{display:block;font-size:1.7rem}
+footer a:not(.key){color:#fff}.plain{background:none;border:2px solid #fff;color:#fff;border-radius:12px;min-height:48px;padding:.4rem 1rem;justify-self:start}
+#say{position:sticky;bottom:10px;max-width:640px;margin:auto;background:var(--sun);color:#1d1113;font-weight:600;border-radius:14px;padding:12px 16px}
+</style>
+<main class="in" id="v"></main>
+<p id="say" role="status" hidden></p>
+<footer><div class="in"><h2>Když jde o život, volejte hned</h2>
+<div class="sos"><a class="key" href="tel:155"><b>155</b>záchranka</a><a class="key" href="tel:150"><b>150</b>hasiči</a><a class="key" href="tel:158"><b>158</b>policie</a><a class="key" href="tel:112"><b>112</b>tísňová linka</a></div>
+<p>Pokud klepnutí číslo nevytočí, zadejte ho v aplikaci Telefon. Tísňové linky jsou zdarma.</p>
+<p>Aplikace vám ukazuje, kam klepnout. Sama v telefonu nic nemění. Názvy v nabídkách se podle modelu a verze mohou trochu lišit.</p>
+<div id="rst"><button class="plain" id="reset">Začít znovu od nuly</button></div></div></footer>
+<script>
+{
+const AN=['sam','xia','red','mot','hon','opp','and'];
+const BR={sam:'Samsung',red:'Redmi',xia:'Xiaomi, POCO',mot:'Motorola',hon:'Honor, Huawei',opp:'OPPO, realme, OnePlus',and:'Jiný dotykový (Nokia, Pixel, vivo, TCL…)',ios:'iPhone (Apple)',btn:'Tlačítkový (Aligator, Evolveo, CPA…)'};
+const N='Otevřete [Nastavení] (ikona ozubeného kolečka).',L=w=>`Nahoře klepněte na lupu a napište [${w}].`;
+const G=w=>[N,L(w)];
+// s: kroky podle značky; "and" platí pro každý Android bez vlastních kroků. q: slovo do hledání v Nastavení. w: varování. t: tip.
+const T=[
+{id:'zrak',n:'Vidět',d:'Písmo, jas, lupa',i:'<path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/>',k:[
+ {id:'pismo',n:'Zvětšit písmo',y:'Zprávy i nabídky přečtete bez brýlí, nebo aspoň pohodlněji.',q:'velikost písma',s:{
+  sam:[N,'Klepněte na [Displej].','Klepněte na [Velikost a styl písma].','Posuňte kolečko dole doprava. Nahoře hned vidíte, jak bude písmo velké.','Zapněte i [Tučné písmo].'],
+  xia:[N,'Klepněte na [Displej].','Klepněte na [Velikost textu].','Posuňte kolečko doprava, až se vám dobře čte, a potvrďte.'],
+  hon:[N,'Klepněte na [Zobrazení a jas].','Klepněte na [Velikost a zobrazení textu].','Posuňte kolečko doprava.'],
+  and:[N,'Klepněte na [Displej].','Klepněte na [Velikost displeje a textu] nebo [Velikost písma].','Posuňte kolečko doprava, až se vám dobře čte.'],
+  ios:[N,'Klepněte na [Zobrazení a jas].','Klepněte na [Velikost textu] a posuňte kolečko doprava.','Vraťte se a zapněte [Tučný text].','Chcete ještě větší? V Nastavení jděte do [Zpřístupnění], pak [Zobrazení a velikost textu] a [Větší text].'],
+  btn:['Stiskněte [Menu] a najděte [Nastavení].','Vyberte [Displej] nebo [Zobrazení].','Najděte [Velikost písma] a zvolte největší. Některé modely mají písmo pevně dané.']}},
+ {id:'rezim',n:'Zapnout jednoduchý režim',y:'Velké ikony, méně nabídek. Pro začátek nejlepší volba.',q:'jednoduchý režim',s:{
+  sam:[N,'Klepněte na [Displej].','Sjeďte dolů a klepněte na [Snadný režim].','Zapněte přepínač.'],
+  xia:[N,'Klepněte na [Plocha] nebo [Domovská obrazovka].','Klepněte na rozložení plochy a vyberte [Zjednodušený režim].','Telefony POCO tento režim obvykle nemají. Zvětšete si tam písmo.'],
+  hon:[N,'Klepněte na [Systém a aktualizace].','Klepněte na [Jednoduchý režim] a zapněte ho.'],
+  and:[...G('jednoduchý režim'),'Pokud se nabídka objeví, zapněte ji.','Nic se neukázalo? Váš telefon režim nemá. Pomůže větší písmo a větší zobrazení displeje.'],
+  ios:[N,'Klepněte na [Zpřístupnění].','Úplně dole klepněte na [Asistivní přístup].','Klepněte na [Nastavit Asistivní přístup] a vyberte aplikace, které chcete vidět.','Zapamatujte si kód, kterým se režim vypíná.']},
+  w:'Jednoduchý režim změní celou plochu. Poprvé ho zapínejte s někým z rodiny.'},
+ {id:'jas',n:'Zesvětlit displej',y:'Na slunci i v šeru dobře uvidíte.',q:'jas',s:{
+  and:['Přejeďte prstem od horního okraje displeje dolů, klidně dvakrát.','Najděte posuvník se sluníčkem.','Posuňte ho doprava, displej zesvětlá.'],
+  ios:['Přejeďte prstem z pravého horního rohu dolů. Starší iPhony s kulatým tlačítkem: zdola nahoru.','Najděte sloupeček se sluníčkem.','Posuňte ho nahoru, displej zesvětlá.'],
+  btn:['Stiskněte [Menu], pak [Nastavení].','Vyberte [Displej] a [Jas] nebo [Podsvícení].','Zvyšte hodnotu.']}},
+ {id:'zhasnuti',n:'Aby displej hned nezhasínal',y:'Stihnete si vše v klidu přečíst.',q:'časový limit',s:{
+  sam:[N,'Klepněte na [Displej].','Klepněte na [Časový limit obrazovky].','Vyberte [2 minuty] nebo víc.'],
+  hon:[N,'Klepněte na [Zobrazení a jas].','Klepněte na [Režim spánku].','Vyberte [2 minuty] nebo víc.'],
+  xia:[N,'Klepněte na [Zamykací obrazovka].','Klepněte na [Režim spánku].','Vyberte [2 minuty] nebo víc.'],
+  and:[N,'Klepněte na [Displej].','Najděte položku o vypnutí obrazovky, třeba [Časový limit obrazovky].','Vyberte [2 minuty] nebo víc.'],
+  ios:[N,'Klepněte na [Zobrazení a jas].','Klepněte na [Uzamčení].','Vyberte [3 minuty] nebo víc.']},t:'Delší svícení trochu rychleji vybíjí baterii.'},
+ {id:'kontrast',n:'Zvýraznit text',y:'Písmena budou tmavší a lépe oddělená od pozadí.',q:'kontrast',s:{
+  sam:[N,'Klepněte na [Usnadnění přístupu].','Klepněte na [Zlepšení zraku] nebo [Vylepšení viditelnosti].','Zapněte [Vysoce kontrastní písma].'],
+  and:[...G('kontrast'),'Zapněte zvýraznění nebo vysoký kontrast textu.'],
+  ios:[N,'Klepněte na [Zpřístupnění].','Klepněte na [Zobrazení a velikost textu].','Zapněte [Vyšší kontrast] a [Snížit průhlednost].']}},
+ {id:'lupa',n:'Lupa na drobné písmo',y:'Přečtete leták, účtenku nebo příbalový leták k lékům.',s:{
+  and:['Otevřete [Fotoaparát].','Namiřte ho na text.','Dva prsty položte na displej a roztáhněte je od sebe. Obraz se zvětší.','Nebo text vyfoťte a zvětšete si fotku.'],
+  ios:['Přejeďte prstem uprostřed plochy dolů a napište [Lupa].','Otevřete aplikaci Lupa a namiřte ji na text.','Posuvníkem obraz zvětšíte.']}},
+ {id:'predcitani',n:'Nechat si číst nahlas',y:'Telefon vám přečte zprávu nebo článek.',q:'předčítání',s:{
+  and:[...G('poslech vybraného textu'),'Otevřete nalezenou funkci a zapněte její zkratku.','Na displeji se objeví malá ikona. Klepněte na ni a pak na text.'],
+  ios:[N,'Klepněte na [Zpřístupnění].','Klepněte na [Předčítání obsahu].','Zapněte [Přečíst výběr]. Pak podržte prst na textu, označte ho a zvolte [Předčítat].']},
+  w:'Nezapínejte omylem TalkBack ani VoiceOver. Jsou pro nevidomé a telefon se pak ovládá úplně jinak.'}]},
+{id:'sluch',n:'Slyšet',d:'Zvonění, hlasitost',i:'<path d="M4 9v6h4l6 5V4L8 9zM18 8a6 6 0 0 1 0 8"/>',k:[
+ {id:'zvoneni',n:'Zesílit zvonění',y:'Už nezmeškáte hovor.',q:'hlasitost',s:{
+  sam:[N,'Klepněte na [Zvuky a vibrace].','Klepněte na [Hlasitost].','Posuňte [Vyzvánění] úplně doprava.'],
+  and:[N,'Klepněte na [Zvuk] nebo [Zvuky a vibrace].','Posuňte hlasitost vyzvánění úplně doprava.'],
+  ios:[N,'Klepněte na [Zvuky a haptika].','Posuňte kolečko u hlasitosti vyzvánění úplně doprava.','Zkontrolujte, že není zapnutý tichý režim (přeškrtnutý zvonek nahoře na displeji).'],
+  btn:['Stiskněte [Menu], pak [Nastavení].','Vyberte [Profily] nebo [Zvuky].','Zvolte profil [Hlasitý] nebo zvyšte hlasitost zvonění.']}},
+ {id:'hovor',n:'Zesílit hlas při hovoru',y:'Uslyšíte, co vám druhý říká.',s:{
+  and:['Zavolejte někomu blízkému.','Během hovoru mačkejte na boku telefonu horní tlačítko hlasitosti.','Stále málo? Klepněte na [Reproduktor] a telefon držte před sebou.'],
+  ios:['Zavolejte někomu blízkému.','Během hovoru mačkejte na levém boku tlačítko hlasitosti nahoru.','Stále málo? Klepněte na [Reproduktor] a telefon držte před sebou.'],
+  btn:['Zavolejte někomu blízkému.','Během hovoru mačkejte tlačítko hlasitosti na boku nebo šipku nahoru.','Nebo zapněte [Hlasitý] odposlech.']}},
+ {id:'melodie',n:'Vybrat výraznou melodii',y:'Poznáte, že zvoní právě váš telefon.',q:'vyzváněcí tón',s:{
+  and:[N,'Klepněte na [Zvuky a vibrace] nebo [Zvuk].','Klepněte na [Vyzváněcí tón] nebo [Melodie].','Klepnutím melodii přehrajete. Vyberte hlubší a delší tón.'],
+  ios:[N,'Klepněte na [Zvuky a haptika].','Klepněte na [Vyzvánění] a vyberte melodii.'],
+  btn:['Stiskněte [Menu], [Nastavení], [Profily] nebo [Zvuky].','Vyberte [Vyzváněcí tón] a potvrďte.']}},
+ {id:'blesk',n:'Blikání při zvonění',y:'Světlo na zadní straně bliká, když někdo volá.',q:'blesk',s:{
+  sam:[N,'Klepněte na [Usnadnění přístupu].',L('blesk'),'Zapněte oznámení bleskem fotoaparátu.'],
+  and:[...G('blesk'),'Zapněte upozornění bleskem, pokud ho telefon nabízí.'],
+  ios:[...G('blesk'),'Zapněte blikání LED při upozornění.']}},
+ {id:'vibrace',n:'Zapnout vibrace při zvonění',y:'Hovor ucítíte i v kapse.',q:'vibrace',s:{
+  and:[N,'Klepněte na [Zvuky a vibrace] nebo [Zvuk].','Zapněte vibrace při vyzvánění.'],
+  ios:[N,'Klepněte na [Zvuky a haptika].','Klepněte na [Haptika] a vyberte [Vždy].'],
+  btn:['Stiskněte [Menu], [Nastavení], [Profily].','Zvolte profil se zvoněním i vibrací.']}},
+ {id:'nerusit',n:'Když telefon vůbec nezvoní',y:'Nejčastěji je omylem zapnutý režim Nerušit.',q:'nerušit',s:{
+  and:['Přejeďte prstem dvakrát od horního okraje dolů.','Najděte [Nerušit]. Pokud svítí, klepnutím ho vypněte.','Zkontrolujte i ikonu zvuku. Má ukazovat reproduktor bez přeškrtnutí.','Zkontrolujte, že nesvítí [Letadlo].'],
+  ios:['Přejeďte z pravého horního rohu dolů.','Pokud svítí půlměsíc nebo [Soustředění], klepnutím ho vypněte.','Zkontrolujte přepínač nebo tlačítko na levém boku telefonu.','Zkontrolujte, že nesvítí letadlo.'],
+  btn:['Podržte tlačítko [#]. U mnoha telefonů tím zrušíte tichý režim.','Nebo jděte do [Menu], [Nastavení], [Profily] a zvolte [Normální].']}},
+ {id:'naslouchatko',n:'Připojit naslouchátko',y:'Hovor můžete slyšet rovnou v naslouchátku, pokud má Bluetooth.',q:'naslouchátka',s:{
+  and:['Naslouchátko vypněte a znovu zapněte, aby bylo připravené k párování.',...G('naslouchátka'),'Vyberte nalezené zařízení a potvrďte [Spárovat].'],
+  ios:['Naslouchátko vypněte a znovu zapněte.',N,'Klepněte na [Zpřístupnění].','Klepněte na položku o sluchových zařízeních v části Sluch a vyberte své naslouchátko.']},t:'Nejde to? Zastavte se ve svém foniatrickém nebo protetickém centru. Spárují vám ho na místě.'}]},
+{id:'volani',n:'Volat',d:'Kontakty a hovory',i:'<path d="M5 3h4l2 5-3 2a12 12 0 0 0 6 6l2-3 5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 5a2 2 0 0 1 2-2z"/>',k:[
+ {id:'prijem',n:'Zvednout hovor',y:'Vyzkoušejte si to s někým, kdo sedí vedle vás.',s:{
+  and:['Když telefon leží zamčený: položte prst na zelené sluchátko a táhněte.','Když telefon právě používáte: klepněte na [Přijmout].','Hovor ukončíte červeným sluchátkem.'],
+  ios:['Když je zamčený: posuňte kolečko se sluchátkem doprava.','Když ho právě používáte: klepněte na zelené sluchátko.','Hovor ukončíte červeným sluchátkem.'],
+  btn:['Stiskněte tlačítko se zeleným sluchátkem. U véčka stačí otevřít.','Hovor ukončíte červeným sluchátkem nebo zavřením.']}},
+ {id:'kontakt',n:'Uložit číslo člověka',y:'Uvidíte jméno místo čísla a zavoláte jedním klepnutím.',s:{
+  and:['Otevřete [Kontakty] nebo [Telefon].','Klepněte na znaménko [+].','Napište jméno a číslo.','Klepněte na [Uložit].'],
+  ios:['Otevřete [Kontakty].','Vpravo klepněte na [+].','Napište jméno a číslo.','Klepněte na [Hotovo] nebo fajfku.'],
+  btn:['Na hlavní obrazovce napište číslo.','Stiskněte [Volby] nebo [Uložit].','Napište jméno a potvrďte.']},t:'Ukládejte čísla s předvolbou +420. Budou fungovat i v zahraničí.'},
+ {id:'zastupce',n:'Dát blízké na plochu',y:'Dcera, syn, lékař. Klepnete na jméno a už to zvoní.',s:{
+  and:['Na ploše podržte prst na prázdném místě.','Klepněte na [Widgety].','Najděte [Kontakty] a přetáhněte [Přímé vytáčení] na plochu.','Vyberte člověka ze seznamu.'],
+  ios:['Otevřete [Telefon] a najděte člověka v kontaktech.','Klepněte na něj a zvolte [Přidat do oblíbených].','Na ploše pak podržte prst, klepněte na [Upravit] a [Přidat widget].','Vyhledejte [Kontakty] a přidejte člověka na plochu.'],
+  btn:['Stiskněte [Menu], pak [Nastavení] nebo [Kontakty].','Najděte [Rychlá volba].','K číslici, třeba 2, přiřaďte člověka.','Voláte pak dlouhým podržením číslice 2.']}},
+ {id:'foto',n:'Přidat ke jménu fotku',y:'Při zvonění uvidíte obličej.',s:{
+  and:['Otevřete [Kontakty] a klepněte na člověka.','Klepněte na [Upravit].','Klepněte na kolečko s fotoaparátem a vyberte fotku.','Klepněte na [Uložit].'],
+  ios:['Otevřete [Kontakty] a klepněte na člověka.','Klepněte na [Upravit], pak [Přidat fotku].','Vyberte fotku a potvrďte.']}},
+ {id:'reproduktor',n:'Volat nahlas bez držení',y:'Telefon položíte na stůl a máte volné ruce.',s:{
+  and:['Zavolejte.','Na displeji klepněte na [Reproduktor].','Dalším klepnutím ho vypnete.'],
+  ios:['Zavolejte.','Klepněte na [Reproduktor].','Dalším klepnutím ho vypnete.'],
+  btn:['Zavolejte.','Stiskněte [Hlasitý] nebo prostřední tlačítko, podle nápisu na displeji.']}},
+ {id:'zmeskane',n:'Najít zmeškaný hovor',y:'Zjistíte, kdo volal.',s:{
+  and:['Otevřete [Telefon].','Klepněte na [Poslední] nebo [Historie].','Červená šipka značí zmeškaný hovor.'],
+  ios:['Otevřete [Telefon].','Najděte [Historie] nebo [Hovory].','Zmeškané jsou červeně.'],
+  btn:['Na hlavní obrazovce stiskněte zelené sluchátko.','Uvidíte seznam posledních hovorů.']},w:'Neznámému zahraničnímu číslu nevolejte zpět. Může jít o drahou linku.'}]},
+{id:'nouze',n:'Nouze',d:'SOS a zdraví',i:'<path d="M12 21S3 15 3 9a5 5 0 0 1 9-3 5 5 0 0 1 9 3c0 6-9 12-9 12z"/><path d="M12 9v5M9.500 11.500h5"/>',k:[
+ {id:'sos',n:'Nastavit tlačítko SOS',y:'Pomoc přivoláte i bez hledání čísla.',q:'SOS',s:{
+  sam:[N,'Klepněte na [Bezpečnost a nouzové situace].','Klepněte na [Tísňové SOS].','Zapněte přepínač. V nouzi pak pětkrát rychle stisknete boční tlačítko.'],
+  and:[N,'Klepněte na [Bezpečnost a stav nouze].','Klepněte na [Tísňové volání SOS] a zapněte ho.','V nouzi pak pětkrát rychle stisknete vypínací tlačítko.'],
+  xia:[...G('SOS'),'Otevřete [Nouzové SOS] a zapněte ho.','Přečtěte si, kolikrát se tiskne vypínací tlačítko, a přidejte kontakt.'],
+  ios:[N,'Klepněte na [Tíseň SOS] (může se jmenovat Tísňové volání SOS).','Zapněte volání přidržením tlačítek.','V nouzi podržíte boční tlačítko a jedno tlačítko hlasitosti.'],
+  btn:['Stiskněte [Menu], pak [Nastavení] a [SOS].','Zadejte čísla blízkých, kterým má telefon volat.','Upravte text zprávy SMS, která se odešle.','Domluvte se s blízkými a tlačítko SOS na zadní straně společně vyzkoušejte.']},
+  w:'U dotykového telefonu SOS nezkoušejte naostro. Opravdu se dovoláte na tísňovou linku.'},
+ {id:'kontakty',n:'Přidat nouzové kontakty',y:'Záchranáři uvidí, komu zavolat, i když je telefon zamčený.',q:'nouzové kontakty',s:{
+  sam:[N,'Klepněte na [Bezpečnost a nouzové situace].','Klepněte na [Nouzové kontakty].','Klepněte na [Přidat člena] a vyberte blízké.','Zapněte [Zobrazit na zamykací obrazovce].'],
+  and:[...G('nouzové kontakty'),'Klepněte na [Přidat kontakt] a vyberte blízké.'],
+  ios:['Otevřete [Zdraví] (bílá ikona se srdíčkem).','Vpravo nahoře klepněte na svou fotku, pak [Zdravotní ID].','Klepněte na [Upravit] a [Přidat nouzový kontakt].','Vyberte člověka a potvrďte.']}},
+ {id:'zdravi',n:'Zapsat léky a alergie',y:'Lékař si je přečte, i když nebudete moci mluvit.',q:'zdravotní informace',s:{
+  sam:[N,'Klepněte na [Bezpečnost a nouzové situace].','Klepněte na [Zdravotní informace].','Vyplňte nemoci, léky, alergie a krevní skupinu, pokud ji znáte.','Zapněte zobrazení na zamykací obrazovce a uložte.'],
+  and:[...G('zdravotní informace'),'Vyplňte nemoci, léky a alergie.','Povolte zobrazení na zamčené obrazovce.'],
+  ios:['Otevřete [Zdraví].','Klepněte na svou fotku, pak [Zdravotní ID] a [Upravit].','Zapněte [Zobrazit při uzamčení].','Vyplňte nemoci, léky a alergie a potvrďte.'],
+  btn:['Tlačítkový telefon tuto funkci obvykle nemá.','Vyplňte si v této aplikaci [Moji kartu], opište ji na papír a noste v peněžence.']}},
+ {id:'zachranka',n:'Nainstalovat aplikaci Záchranka',y:'Přivolá pomoc a pošle záchranářům vaši přesnou polohu. Je zdarma.',s:{
+  and:['Otevřete [Obchod Play] (barevný trojúhelník).','Do hledání napište [Záchranka].','Klepněte na [Instalovat], potom [Otevřít].','Zadejte své číslo a opište kód z SMS.','Povolte polohu a vyplňte zdravotní údaje.','Uvnitř si vyzkoušejte zkušební volání.'],
+  ios:['Otevřete [App Store] (modré písmeno A).','Klepněte na [Hledat] a napište [Záchranka].','Klepněte na [Získat], potom [Otevřít].','Zadejte své číslo a opište kód z SMS.','Povolte polohu a vyplňte zdravotní údaje.','Uvnitř si vyzkoušejte zkušební volání.']}},
+ {id:'poloha',n:'Sdílet polohu s rodinou',y:'Blízcí uvidí, kde jste, když se vám něco stane. Jen pokud sami chcete.',s:{
+  and:['Otevřete [Mapy] Google.','Klepněte vpravo nahoře na svou fotku.','Klepněte na [Sdílení polohy] a [Sdílet polohu].','Vyberte dobu a člověka.'],
+  ios:['Otevřete aplikaci [Najít].','Dole klepněte na [Lidé].','Klepněte na [+] a [Sdílet moji polohu].','Vyberte člověka a dobu.']},t:'Sdílení můžete na stejném místě kdykoli vypnout.'}]},
+{id:'zamek',n:'Zámek a ztráta',d:'PIN, otisk, hledání',i:'<rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/>',k:[
+ {id:'pin',n:'Zamknout telefon kódem',y:'Zloděj se nedostane k vašim penězům ani fotkám.',q:'zámek obrazovky',s:{
+  sam:[N,'Klepněte na [Zamknutá obrazovka].','Klepněte na typ zámku obrazovky.','Vyberte [PIN] a zadejte ho dvakrát.'],
+  and:[...G('zámek obrazovky'),'Otevřete [Zámek obrazovky].','Vyberte [PIN] a zadejte ho dvakrát.'],
+  ios:[N,'Klepněte na [Face ID a kód] nebo [Touch ID a kód].','Klepněte na [Zapnout kód] a zadejte ho dvakrát.']},w:'Nepoužívejte 1234, 0000 ani rok narození. PIN si zapište doma na papír, ne do pouzdra telefonu.'},
+ {id:'otisk',n:'Odemykat prstem nebo tváří',y:'Nemusíte pokaždé psát kód.',q:'otisk prstu',s:{
+  and:[...G('otisk prstu'),'Zadejte svůj PIN.','Klepněte na [Přidat otisk prstu] a přikládejte prst podle pokynů.','Přidejte i prst druhé ruky.'],
+  ios:[N,'Klepněte na [Face ID a kód] nebo [Touch ID a kód].','Zvolte nastavení Face ID nebo přidání otisku a postupujte podle pokynů.']},t:'Suchou kůži telefon hůř poznává. Otřete si prsty, nebo otisk přidejte dvakrát.'},
+ {id:'simpin',n:'Změnit PIN k SIM kartě',y:'Je to kód po zapnutí telefonu. Chrání vaše číslo.',q:'zámek SIM',s:{
+  and:[...G('zámek SIM'),'Klepněte na [Změnit PIN karty SIM].','Zadejte starý PIN a dvakrát nový.'],
+  ios:[N,'Klepněte na [Mobilní data] nebo [Mobilní síť].','Klepněte na [PIN SIM karty] a [Změnit PIN].'],
+  btn:['Stiskněte [Menu], [Nastavení], [Zabezpečení].','Vyberte [PIN SIM] a [Změnit].']},w:'Po třech špatných pokusech se SIM zablokuje. Odblokuje ji kód PUK od operátora. Mějte ho doma po ruce.'},
+ {id:'ucet',n:'Zapsat si účet a heslo',y:'Bez účtu Google nebo Apple po ztrátě telefonu nic neobnovíte.',q:'účty',s:{
+  and:[N,'Klepněte na [Google] a podívejte se na svou e-mailovou adresu.','Adresu a heslo si zapište na papír a uložte doma na bezpečné místo.','Řekněte o tom jednomu člověku, kterému opravdu věříte.'],
+  ios:[N,'Úplně nahoře klepněte na své jméno. Pod ním je adresa vašeho účtu Apple.','Adresu a heslo si zapište na papír a uložte doma.','V [Přihlášení a zabezpečení] přidejte [Kontakty pro obnovení].']}},
+ {id:'najit',n:'Zapnout hledání telefonu',y:'Ztracený telefon uvidíte na mapě a můžete ho rozezvonit.',q:'najít',s:{
+  sam:[...G('najít můj mobil'),'Zapněte [Najít můj mobil]. Telefon může chtít přihlášení k účtu Samsung.'],
+  and:[...G('najít zařízení'),'Zapněte hledání zařízení Google.'],
+  ios:[N,'Nahoře klepněte na své jméno.','Klepněte na [Najít] a [Najít iPhone].','Vše zapněte.']},t:'Ztracený Android hledejte z jiného zařízení na android.com/find, iPhone na icloud.com/find.'},
+ {id:'ztrata',n:'Co dělat, když telefon ztratím',y:'Přečtěte si to předem, ať v tu chvíli víte.',s:{
+  and:['Zavolejte na své číslo z jiného telefonu.','Zkuste hledání na počítači: [android.com/find].','Nenašel se? Zavolejte operátorovi a nechte zablokovat SIM.','Zavolejte do banky, pokud máte v telefonu bankovnictví nebo kartu.','Krádež nahlaste policii na 158.'],
+  ios:['Zavolejte na své číslo z jiného telefonu.','Zkuste hledání na počítači: [icloud.com/find].','Nenašel se? Zavolejte operátorovi a nechte zablokovat SIM.','Zavolejte do banky, pokud máte v telefonu bankovnictví nebo kartu.','Krádež nahlaste policii na 158.'],
+  btn:['Zavolejte na své číslo z jiného telefonu.','Nenašel se? Zavolejte operátorovi a nechte zablokovat SIM.','Krádež nahlaste policii na 158.']}}]},
+{id:'podvody',n:'Podvody',d:'Ochrana peněz',i:'<path d="M12 3l8 3v6c0 5-4 8-8 9-4-1-8-4-8-9V6z"/><path d="M12 8v5M12 16.500v.1"/>',k:[
+ {id:'pravidla',n:'Šest pravidel, která vás ochrání',y:'Platí pro každý telefon. Přečtěte si je dvakrát.',s:{all:['Volá banka nebo policie, že vaše peníze jsou v ohrožení? Zavěste. Je to podvod.','Nikomu neříkejte PIN, heslo ani kód z SMS. Ani bankéři, ani policistovi.','Nikdy neposílejte peníze na „bezpečný účet“ a nevkládejte je do bitcoinmatu.','Neklepejte na odkazy ve zprávách o balíku, pokutě, výhře nebo přeplatku.','Píše „mami, mám nové číslo“? Zavolejte dítěti na staré číslo.','Banku volejte sami, na číslo vytištěné na vaší kartě.']}},
+ {id:'spam',n:'Omezit obtěžující hovory',y:'Telefon vás varuje před podezřelým číslem.',s:{
+  sam:['Otevřete [Telefon].','Klepněte na tři tečky, pak [Nastavení].','Klepněte na [ID volajícího a ochrana proti spamu].','Zapněte přepínač a potvrďte podmínky.'],
+  and:['Otevřete [Telefon].','Klepněte na tři tečky nebo čárky, pak [Nastavení].','Klepněte na [ID volajícího a spam].','Zapněte rozpoznání a filtrování spamu.'],
+  ios:[N,'Klepněte na [Aplikace], pak [Telefon]. Na starším systému je Telefon rovnou v Nastavení.','Sjeďte k části o neznámých volajících.','Vyberte, že se má iPhone zeptat na důvod hovoru, nebo neznámé ztlumit.']},w:'Když ztlumíte neznámá čísla, může vám uniknout nemocnice nebo lékař. Jejich čísla si nejdřív uložte.'},
+ {id:'blok',n:'Zablokovat jedno číslo',y:'Ten člověk se vám už nedovolá.',s:{
+  and:['Otevřete [Telefon] a historii hovorů.','Podržte prst na čísle, které obtěžuje.','Klepněte na [Blokovat] a potvrďte.'],
+  ios:['Otevřete [Telefon] a historii hovorů.','U čísla klepněte na [i] v kolečku.','Sjeďte dolů a klepněte na [Blokovat volajícího].'],
+  btn:['Otevřete seznam hovorů a vyberte číslo.','Stiskněte [Volby] a [Přidat na černou listinu], pokud to telefon umí.']}},
+ {id:'zprava',n:'Zablokovat podvodnou SMS',y:'Zprávu smažte a nic v ní neotvírejte.',s:{
+  and:['Otevřete [Zprávy].','Na podezřelé zprávě podržte prst. Na odkaz neklepejte.','Zvolte [Blokovat] nebo [Nahlásit spam].'],
+  ios:['Otevřete [Zprávy].','Podezřelou zprávu neotvírejte. Přejeďte po ní prstem doleva.','Klepněte na koš. Pokud se nabídne nahlášení, zvolte ho.'],
+  btn:['Otevřete [Zprávy] a vyberte ji.','Stiskněte [Volby] a [Smazat].']}},
+ {id:'vzdalena',n:'Zkontrolovat vzdálený přístup',y:'Podvodníci chtějí, abyste jim aplikací pustili svůj displej.',s:{
+  and:['Podívejte se mezi aplikace, zda nemáte [AnyDesk], [TeamViewer] nebo [RustDesk].','Nevíte o nich? Podržte na ikoně prst a zvolte [Odinstalovat].','Instaloval je někdo po telefonu? Odpojte internet a hned zavolejte do banky.'],
+  ios:['Přejeďte uprostřed plochy dolů a hledejte [AnyDesk], [TeamViewer] nebo [RustDesk].','Nevíte o nich? Podržte na ikoně prst a zvolte [Smazat aplikaci].','Instaloval je někdo po telefonu? Odpojte internet a hned zavolejte do banky.']}},
+ {id:'nezname',n:'Zakázat cizí aplikace',y:'Aplikace instalujte jen z Obchodu Play nebo App Store.',q:'neznámé aplikace',s:{
+  and:[...G('neznámé aplikace'),'Otevřete [Instalace neznámých aplikací].','U všech položek má být přepínač vypnutý.'],
+  ios:['U iPhonu není potřeba nic měnit.','Aplikace instalujte jen z [App Store] a nesouhlaste s ničím jiným.']}},
+ {id:'limit',n:'Snížit limity v bance',y:'I kdyby se podvod povedl, přijdete o méně.',s:{all:['Zavolejte do své banky na číslo z karty, nebo zajděte na pobočku.','Požádejte o snížení denního limitu pro převody, výběry a platby na internetu.','Požádejte o upozornění na každou platbu.','Zeptejte se, zda banka umí potvrzení druhou osobou.']}}]},
+{id:'internet',n:'Internet',d:'Wi-Fi a data',i:'<path d="M2 9a15 15 0 0 1 20 0M5.500 13a10 10 0 0 1 13 0M9 16.500a5 5 0 0 1 6 0"/><circle cx="12" cy="20" r=".8"/>',k:[
+ {id:'wifi',n:'Připojit se k Wi-Fi doma',y:'Doma nebudete utrácet mobilní data.',q:'wifi',s:{
+  and:[N,'Klepněte na [Připojení], [Síť a internet] nebo přímo [Wi-Fi].','Zapněte [Wi-Fi].','Klepněte na název své domácí sítě.','Opište heslo. Bývá na štítku krabičky s internetem.'],
+  ios:[N,'Klepněte na [Wi-Fi] a zapněte ji.','Klepněte na název své domácí sítě.','Opište heslo. Bývá na štítku krabičky s internetem.']},t:'U hesla záleží na velkých a malých písmenech.'},
+ {id:'data',n:'Zapnout nebo vypnout mobilní data',y:'Internet mimo domov. Bez datového tarifu je raději vypněte.',s:{
+  and:['Přejeďte prstem dvakrát od horního okraje dolů.','Klepněte na [Mobilní data].','Když ikona svítí, data jsou zapnutá.'],
+  ios:[N,'Klepněte na [Mobilní data] nebo [Mobilní síť].','Přepněte [Mobilní data].'],
+  btn:['Stiskněte [Menu], [Nastavení], [Připojení].','Vypněte datové připojení, pokud internet nepoužíváte.']}},
+ {id:'spotreba',n:'Hlídat spotřebu dat',y:'Telefon vás upozorní, než data dojdou.',q:'využití dat',s:{
+  and:[...G('využití dat'),'Otevřete [Využití mobilních dat].','Nastavte upozornění nebo limit podle svého tarifu.'],
+  ios:[N,'Klepněte na [Mobilní data] nebo [Mobilní síť].','Sjeďte dolů. Uvidíte, kolik která aplikace spotřebovala.','Nepotřebné aplikace vypněte.']}},
+ {id:'roaming',n:'Před cestou mimo Evropskou unii',y:'Ušetříte si účet za tisíce korun.',q:'roaming',s:{
+  and:[...G('roaming'),'Vypněte [Datový roaming].','U hranic si přečtěte SMS od operátora s cenami.'],
+  ios:[N,'Klepněte na [Mobilní data], pak [Volby mobilních dat].','Vypněte [Datový roaming].','U hranic si přečtěte SMS od operátora s cenami.'],
+  btn:['Stiskněte [Menu], [Nastavení], [Síť].','Vypněte datový roaming.','U hranic si přečtěte SMS od operátora s cenami.']}},
+ {id:'stranky',n:'Zvětšit písmo na internetu',y:'Noviny i recepty se budou lépe číst.',s:{
+  and:['Otevřete [Chrome].','Klepněte na tři tečky, pak [Nastavení].','Klepněte na [Usnadnění přístupu].','Posuňte velikost stránky nebo textu doprava.'],
+  ios:['Otevřete [Safari] a libovolnou stránku.','V řádku s adresou klepněte na ikonu stránky nebo [aA].','Velkým [A] písmo zvětšíte.']}},
+ {id:'hlasem',n:'Hledat hlasem',y:'Nemusíte nic psát.',s:{
+  and:['Na ploše klepněte na mikrofon u vyhledávání Google.','Řekněte třeba: „Počasí zítra v Brně.“'],
+  ios:['Otevřete [Safari] a klepněte na řádek s adresou.','Klepněte na mikrofon a řekněte, co hledáte.']}}]},
+{id:'zpravy',n:'Zprávy',d:'SMS, WhatsApp',i:'<path d="M3 5h18v12H10l-5 4v-4H3z"/><path d="M7 9h10M7 13h6"/>',k:[
+ {id:'sms',n:'Napsat SMS',y:'Krátká zpráva dojde i tam, kde se špatně volá.',s:{
+  and:['Otevřete [Zprávy].','Klepněte na [Zahájit chat] nebo ikonu tužky.','Vyberte člověka.','Napište text a klepněte na šipku.'],
+  ios:['Otevřete [Zprávy].','Klepněte na ikonu tužky.','Vyberte člověka.','Napište text a klepněte na modrou nebo zelenou šipku.'],
+  btn:['Stiskněte [Menu], [Zprávy], [Nová zpráva].','Napište text a stiskněte [Volby], [Odeslat].','Vyberte člověka a potvrďte.']}},
+ {id:'diktovat',n:'Diktovat místo psaní',y:'Mluvíte a telefon za vás píše.',q:'hlasové zadávání',s:{
+  and:['Klepněte do místa pro psaní, objeví se klávesnice.','Klepněte na mikrofon na klávesnici.','Poprvé povolte přístup k mikrofonu.','Mluvte pomalu. Řekněte i „tečka“ a „čárka“.'],
+  ios:['Klepněte do místa pro psaní, objeví se klávesnice.','Klepněte na mikrofon vpravo dole.','Poprvé zvolte [Povolit diktování].','Mluvte pomalu. Řekněte i „tečka“ a „čárka“.']}},
+ {id:'klavesnice',n:'Zvětšit klávesnici',y:'Méně překlepů.',q:'klávesnice',s:{
+  sam:[...G('klávesnice Samsung'),'Otevřete [Velikost a průhlednost].','Roztáhněte klávesnici na výšku a klepněte na [Hotovo].'],
+  and:['Otevřete klávesnici klepnutím do místa pro psaní.','Klepněte na ozubené kolečko nad klávesnicí.','Klepněte na [Předvolby] a [Výška klávesnice].','Vyberte [Vyšší].'],
+  ios:['Otočte telefon na šířku. Klávesy se zvětší.','Nejde to? Přejeďte z pravého horního rohu dolů a vypněte zámek otáčení (zámek se šipkou).']}},
+ {id:'whatsapp',n:'Nainstalovat WhatsApp',y:'Zprávy, fotky i videohovory s rodinou přes internet.',s:{
+  and:['Otevřete [Obchod Play].','Do hledání napište [WhatsApp] a zkontrolujte výrobce WhatsApp LLC.','Klepněte na [Instalovat], pak [Otevřít].','Zadejte své číslo a opište kód z SMS.','Napište své jméno a máte hotovo.'],
+  ios:['Otevřete [App Store].','Vyhledejte [WhatsApp] a zkontrolujte výrobce WhatsApp Inc.','Klepněte na [Získat], pak [Otevřít].','Zadejte své číslo a opište kód z SMS.','Napište své jméno a máte hotovo.']},w:'Kód z SMS nikomu neposílejte, ani známým. Ukradli by vám účet.'},
+ {id:'ochrana',n:'Zabezpečit WhatsApp',y:'Cizí člověk vám účet nepřevezme.',s:{
+  and:['Otevřete [WhatsApp].','Klepněte na tři tečky, pak [Nastavení] a [Účet].','Klepněte na [Dvoufázové ověření] a zapněte ho.','Zvolte šest číslic a zapište si je doma.'],
+  ios:['Otevřete [WhatsApp] a [Nastavení].','Klepněte na [Účet].','Klepněte na [Dvoufázové ověření] a zapněte ho.','Zvolte šest číslic a zapište si je doma.']}},
+ {id:'video',n:'Zavolat s obrazem',y:'Uvidíte vnoučata, i když jsou daleko.',s:{
+  and:['Připojte se k Wi-Fi.','Otevřete [WhatsApp] a klepněte na člověka.','Nahoře klepněte na ikonu kamery.','Telefon držte před sebou ve výši očí.'],
+  ios:['Připojte se k Wi-Fi.','Otevřete [WhatsApp] nebo [FaceTime] a vyberte člověka.','Klepněte na ikonu kamery.','Telefon držte před sebou ve výši očí.']}}]},
+{id:'fotky',n:'Fotky',d:'Fotit a posílat',i:'<path d="M3 7h4l2-3h6l2 3h4v13H3z"/><circle cx="12" cy="13" r="4"/>',k:[
+ {id:'vyfotit',n:'Vyfotit fotku',y:'Fotoaparát máte vždy u sebe.',s:{
+  and:['Otevřete [Fotoaparát].','Klepněte na obličej nebo věc, aby se obraz zaostřil.','Stiskněte velké bílé kolečko.','Fotku najdete v malém obrázku vedle.'],
+  ios:['Otevřete [Fotoaparát].','Klepněte na obličej nebo věc, aby se obraz zaostřil.','Stiskněte velké bílé kolečko.','Fotku najdete vlevo dole.'],
+  btn:['Stiskněte [Menu] a [Fotoaparát], pokud ho telefon má.','Prostředním tlačítkem vyfotíte.']},t:'Je fotka rozmazaná? Otřete čočku na zadní straně měkkým hadříkem.'},
+ {id:'poslat',n:'Poslat fotku rodině',y:'Přes WhatsApp nebo jako zprávu.',s:{
+  and:['Otevřete [Galerie] nebo [Fotky] a klepněte na fotku.','Klepněte na [Sdílet].','Vyberte [WhatsApp] a člověka.','Klepněte na šipku.'],
+  ios:['Otevřete [Fotky] a klepněte na fotku.','Klepněte na čtvereček se šipkou nahoru.','Vyberte [WhatsApp] nebo [Zprávy] a člověka.','Odešlete.']}},
+ {id:'zaloha',n:'Zálohovat fotky',y:'Když telefon spadne do vody, fotky zůstanou.',s:{
+  and:['Otevřete [Fotky Google].','Klepněte vpravo nahoře na svou fotku.','Klepněte na [Zapnout zálohování].','Nechte zálohovat jen přes Wi-Fi.'],
+  ios:[N,'Klepněte na své jméno, pak [iCloud].','Klepněte na [Fotky] a zapněte synchronizaci.']},t:'Místo zdarma je omezené. Za větší se platí měsíčně, takže nabídku nepotvrzujte bez rozmyslu.'},
+ {id:'smazat',n:'Smazat nepovedené fotky',y:'Uvolníte místo.',s:{
+  and:['Otevřete [Galerie] nebo [Fotky].','Podržte prst na fotce, pak označte další.','Klepněte na koš a potvrďte.','Smazali jste omylem? Podívejte se do [Koš].'],
+  ios:['Otevřete [Fotky] a klepněte na [Vybrat].','Označte fotky a klepněte na koš.','Smazali jste omylem? Podívejte se do [Nedávno smazané].']}}]},
+{id:'plocha',n:'Plocha',d:'Ikony a aplikace',i:'<rect x="3" y="3" width="7" height="7" rx="1.500"/><rect x="14" y="3" width="7" height="7" rx="1.500"/><rect x="3" y="14" width="7" height="7" rx="1.500"/><rect x="14" y="14" width="7" height="7" rx="1.500"/>',k:[
+ {id:'presun',n:'Uklidit ikony',y:'To, co používáte, mějte na první obrazovce.',s:{
+  and:['Položte prst na ikonu a držte.','Aniž byste prst zvedli, posuňte ikonu na nové místo.','Pusťte.'],
+  ios:['Podržte prst na prázdném místě, až se ikony zachvějí.','Přetáhněte ikonu na nové místo.','Klepněte na [Hotovo].']}},
+ {id:'zbytecne',n:'Odstranit zbytečné aplikace',y:'Přehlednější plocha a víc místa.',s:{
+  and:['Podržte prst na ikoně.','Klepněte na [Odinstalovat]. [Odebrat] ji jen schová z plochy.','Potvrďte.'],
+  ios:['Podržte prst na ikoně.','Klepněte na [Odstranit aplikaci].','Zvolte [Smazat aplikaci], nebo ji jen odeberte z plochy.']},w:'Nemažte aplikaci banky ani Záchranku. Nevíte, k čemu ikona je? Nejdřív se zeptejte.'},
+ {id:'tlacitka',n:'Tři tlačítka dole na displeji',y:'Zpět, Domů a přehled. Jednodušší než tahání prstem.',q:'navigace',s:{
+  sam:[N,'Klepněte na [Displej].','Klepněte na [Navigační panel].','Vyberte [Tlačítka].'],
+  hon:[N,'Klepněte na [Systém a aktualizace].','Klepněte na [Pohyb po systému].','Vyberte [Navigace třemi tlačítky].'],
+  and:[...G('navigace'),'Otevřete režim navigace.','Vyberte navigaci třemi tlačítky.'],
+  ios:[N,'Klepněte na [Zpřístupnění], pak [Dotyk].','Klepněte na [AssistiveTouch] a zapněte ho.','Na displeji zůstane kolečko, kterým se dostanete na plochu.']}},
+ {id:'dotyk',n:'Když displej špatně reaguje',y:'Pomáhá při suchých nebo třesoucích se prstech.',q:'dotyk',s:{
+  sam:[N,'Klepněte na [Displej].','Zapněte [Citlivost dotyku].',L('prodleva'),'Prodlužte prodlevu dotyku a podržení.'],
+  and:[...G('prodleva'),'Prodlužte dobu stisknutí a podržení.','Otřete displej a případně sundejte staré ochranné sklo.'],
+  ios:[N,'Klepněte na [Zpřístupnění], pak [Dotyk].','Klepněte na [Přizpůsobení dotyku].','Zapněte ho a nastavte delší podržení.']}},
+ {id:'instal',n:'Nainstalovat novou aplikaci',y:'Vždy jen z oficiálního obchodu.',s:{
+  and:['Otevřete [Obchod Play].','Nahoře napište název.','Zkontrolujte výrobce a klepněte na [Instalovat].','Nechce peníze ani číslo karty? Pak je vše v pořádku.'],
+  ios:['Otevřete [App Store] a klepněte na [Hledat].','Napište název a zkontrolujte výrobce.','Klepněte na [Získat] a potvrďte.']},w:'Pozor na „zkušební dobu zdarma“. Po ní se často začne platit.'},
+ {id:'oznameni',n:'Vypnout otravná oznámení',y:'Zůstanou jen zprávy, které chcete.',q:'oznámení',s:{
+  and:['Přejeďte prstem od horního okraje dolů.','Podržte prst na otravném oznámení.','Klepněte na [Vypnout oznámení].'],
+  ios:[N,'Klepněte na [Oznámení].','Vyberte aplikaci a vypněte [Povolit oznámení].']}},
+ {id:'tapeta',n:'Dát na plochu fotku',y:'Třeba vnoučata nebo zahradu.',q:'tapeta',s:{
+  and:['Podržte prst na prázdném místě plochy.','Klepněte na [Tapeta] nebo [Tapeta a styl].','Vyberte fotku z galerie a potvrďte.'],
+  ios:[N,'Klepněte na [Tapeta].','Klepněte na přidání nové a vyberte fotku.'],
+  btn:['Stiskněte [Menu], [Nastavení], [Displej].','Vyberte [Tapeta] a potvrďte obrázek.']},t:'Klidná fotka bez drobných detailů je lepší. Ikony na ní uvidíte.'}]},
+{id:'den',n:'Každý den',d:'Budík, léky, mapy',i:'<circle cx="12" cy="13" r="8"/><path d="M12 8v5l3 2M4 4L2 6M20 4l2 2"/>',k:[
+ {id:'budik',n:'Nastavit budík',y:'Zvoní i v tichém režimu. Vypnutý telefon ale nezazvoní.',s:{
+  and:['Otevřete [Hodiny] a [Budík].','Klepněte na [+].','Nastavte čas a dny.','Klepněte na [Uložit].'],
+  ios:['Otevřete [Hodiny] a [Budík].','Klepněte na [+].','Nastavte čas a opakování.','Klepněte na [Uložit].'],
+  btn:['Stiskněte [Menu] a [Budík].','Zadejte čas a zapněte ho.']}},
+ {id:'leky',n:'Připomínat léky',y:'Telefon se ozve ve stejnou hodinu každý den.',s:{
+  and:['Otevřete [Hodiny] a [Budík].','Klepněte na [+] a nastavte čas léku.','Vyberte všechny dny v týdnu.','Do názvu napište [Léky ráno] a uložte.','Přidejte další budík pro poledne nebo večer.'],
+  ios:['Otevřete [Zdraví].','Klepněte na [Hledat] a [Léky].','Klepněte na [Přidat lék] a napište název.','Nastavte časy. Telefon vás upozorní.'],
+  btn:['Stiskněte [Menu] a [Budík].','Nastavte budík na čas léku s opakováním každý den.']},w:'Dávky a časy nastavujte podle lékaře nebo lékárníka.'},
+ {id:'svitilna',n:'Posvítit si',y:'Telefon poslouží jako baterka.',s:{
+  and:['Přejeďte prstem od horního okraje dolů.','Klepněte na [Svítilna].','Dalším klepnutím zhasnete.'],
+  ios:['Přejeďte z pravého horního rohu dolů.','Klepněte na ikonu baterky.','Dalším klepnutím zhasnete.'],
+  btn:['Najděte posuvník nebo tlačítko se symbolem žárovky.','U některých telefonů podržte tlačítko [0] nebo šipku nahoru.']}},
+ {id:'kalendar',n:'Zapsat si lékaře do kalendáře',y:'Telefon vám návštěvu den předem připomene.',s:{
+  and:['Otevřete [Kalendář].','Klepněte na [+].','Napište [Zubař], den a hodinu.','Přidejte upozornění [1 den předem] a uložte.'],
+  ios:['Otevřete [Kalendář].','Klepněte na [+].','Napište [Zubař], den a hodinu.','U [Upozornění] zvolte den předem a potvrďte.']}},
+ {id:'mapy',n:'Najít cestu',y:'Telefon vás dovede pěšky, autobusem i autem.',s:{
+  and:['Otevřete [Mapy] Google nebo si nainstalujte [Mapy.com].','Napište, kam chcete.','Klepněte na [Trasa].','Vyberte pěšky, hromadnou dopravu nebo auto.'],
+  ios:['Otevřete [Mapy].','Napište, kam chcete.','Klepněte na trasu.','Vyberte pěšky, hromadnou dopravu nebo auto.']}},
+ {id:'hodiny',n:'Opravit čas a datum',y:'Telefon si je umí hlídat sám.',q:'datum a čas',s:{
+  and:[...G('datum a čas'),'Zapněte automatické nastavení času.'],
+  ios:[N,'Klepněte na [Obecné], pak [Datum a čas].','Zapněte [Nastavit automaticky].'],
+  btn:['Stiskněte [Menu], [Nastavení], [Telefon].','Vyberte [Čas a datum] a zapněte automatický čas.']}},
+ {id:'cestina',n:'Přepnout do češtiny',y:'Když telefon najednou mluví cizí řečí.',s:{
+  and:['Otevřete nastavení, ikonu ozubeného kolečka.','Lupou hledejte [language]. Pokud to nejde, hledejte ikonu zeměkoule.','Přidejte [Čeština] a přetáhněte ji na první místo.'],
+  ios:['Otevřete nastavení, šedou ikonu kolečka.','Otevřete třetí oddíl s kolečkem: [General], pak [Language & Region].','Přidejte [Čeština] a zvolte ji jako hlavní.'],
+  btn:['Na hlavní obrazovce otevřete menu a nastavení telefonu (Phone settings).','Najděte [Language] a zvolte [Čeština].']}}]},
+{id:'pece',n:'Baterie a péče',d:'Nabíjení, záloha',i:'<rect x="2" y="7" width="17" height="10" rx="2"/><path d="M22 10v4M6 10v4M10 10v4"/>',k:[
+ {id:'nabijeni',n:'Správně nabíjet',y:'Baterie déle vydrží a je to bezpečnější.',s:{all:['Nabíjejte každý den, třeba u večeře.','Použijte nabíječku k telefonu nebo značkovou.','Telefon při nabíjení nezakrývejte a nedávejte pod polštář.','Nafouklou baterii nebo poškozený kabel už nepoužívejte a odneste do servisu.']}},
+ {id:'uspora',n:'Zapnout úsporu baterie',y:'Když jste venku a dochází.',q:'baterie',s:{
+  and:[N,'Klepněte na [Baterie].','Zapněte [Spořič baterie] nebo [Úsporný režim].'],
+  ios:[N,'Klepněte na [Baterie].','Zapněte [Režim nízké spotřeby].'],
+  btn:['Stiskněte [Menu], [Nastavení], [Displej].','Zkraťte podsvícení a snižte jas.']},t:'Na některých telefonech v úsporném režimu nefunguje SOS tlačítko. Po nabití ho vypněte.'},
+ {id:'aktualizace',n:'Aktualizovat telefon',y:'Opravuje chyby a chrání před útoky.',q:'aktualizace',s:{
+  sam:['Připojte nabíječku a Wi-Fi.',N,'Klepněte na [Aktualizace softwaru].','Klepněte na [Stáhnout a nainstalovat].'],
+  and:['Připojte nabíječku a Wi-Fi.',...G('aktualizace systému'),'Zkontrolujte aktualizace a spusťte je.'],
+  ios:['Připojte nabíječku a Wi-Fi.',N,'Klepněte na [Obecné], pak [Aktualizace softwaru].','Klepněte na [Aktualizovat] a zapněte automatické aktualizace.']},w:'Aktualizujte jen přes Nastavení. Výzva na webové stránce nebo v SMS je podvod.'},
+ {id:'restart',n:'Restartovat zlobící telefon',y:'Vyřeší většinu drobných potíží.',s:{
+  sam:['Přejeďte prstem dvakrát od horního okraje dolů.','Klepněte na ikonu vypínače.','Klepněte na [Restart].'],
+  and:['Podržte vypínací tlačítko, u některých spolu s hlasitostí nahoru.','Klepněte na [Restartovat].'],
+  ios:['Podržte boční tlačítko a jedno tlačítko hlasitosti, jen než se ukáže posuvník.','Posuňte posuvník pro vypnutí.','Po chvíli telefon zapněte podržením bočního tlačítka.'],
+  btn:['Podržte červené sluchátko, až se telefon vypne.','Stejně ho znovu zapněte.']},w:'Připravte si PIN k SIM kartě. Po zapnutí ho telefon bude chtít.'},
+ {id:'misto',n:'Uvolnit místo',y:'Plný telefon je pomalý a nevyfotí.',q:'úložiště',s:{
+  and:[...G('úložiště'),'Podívejte se, co zabírá nejvíc.','Smažte nepotřebná videa a aplikace.'],
+  ios:[N,'Klepněte na [Obecné], pak úložiště iPhonu.','Podívejte se, co zabírá nejvíc, a řiďte se doporučením.']}},
+ {id:'zaloha',n:'Zálohovat celý telefon',y:'Kontakty a nastavení se přenesou do nového telefonu.',q:'zálohování',s:{
+  and:[...G('zálohování'),'Otevřete zálohování Google.','Zapněte ho a klepněte na [Zálohovat].'],
+  ios:[N,'Klepněte na své jméno, pak [iCloud].','Klepněte na [Záloha na iCloudu].','Zapněte [Zálohovat tento iPhone].'],
+  btn:['Opište si důležitá čísla na papír.','Nebo je zkopírujte na SIM: [Kontakty], [Volby], [Kopírovat].']}}]}
+];
+const ORD=['zrak-pismo','sluch-zvoneni','zrak-zhasnuti','volani-kontakt','nouze-kontakty','nouze-sos','podvody-pravidla','podvody-spam','internet-wifi','zamek-pin','zamek-ucet'];
+const CF=[['jmeno','Jméno a příjmení'],['blizky','Komu zavolat (jméno a telefon)'],['druhy','Druhý člověk (jméno a telefon)'],['lekar','Praktický lékař a telefon'],['leky','Léky, které beru'],['alergie','Alergie a nemoci'],['banka','Telefon do banky'],['operator','Telefon k operátorovi']];
+const $=i=>document.getElementById(i),v=$('v'),KEY='mobil-senior-v1';
+let S={b:'',z:1,d:{},t:{},c:{},q:'',m:[],a:''};
+const merge=o=>{if(o&&typeof o=='object')for(const k in S)if(o[k]!=null&&typeof o[k]==typeof S[k])S[k]=o[k]};
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify({...S,q:'',t:{},m:[],a:''}))}catch(e){}};
+const steps=t=>t.s.all||t.s[S.b==='red'?'xia':S.b]||(AN.includes(S.b)?t.s.and:null);
+const esc=s=>s.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const fmt=s=>esc(s).replace(/\[(.+?)\]/g,'<mark>$1</mark>'),bare=s=>s.replace(/[\[\]]/g,'');
+const tasks=()=>T.flatMap(o=>o.k.filter(steps).map(t=>({...t,o,key:o.id+'-'+t.id})));
+const norm=s=>s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');
+let timer;const say=m=>{const e=$('say');e.textContent=m;e.hidden=false;clearTimeout(timer);timer=setTimeout(()=>e.hidden=true,6000)};
+const hush=()=>{try{speechSynthesis.cancel()}catch(e){}};
+const sizes=()=>{document.documentElement.style.setProperty('--z',S.z);document.querySelectorAll('#sizes button').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.z===S.z))};
+const row=t=>`<li><a class="key row ${S.d[t.key]?'on full':''}" href="#${t.key}"><i class="tick" aria-hidden="true">${S.d[t.key]?'✓':''}</i><span><b>${t.n}</b><small>${S.d[t.key]?'Hotovo':t.y}</small></span></a></li>`;
+const nextT=()=>{const a=tasks();return ORD.map(k=>a.find(t=>t.key===k)).find(t=>t&&!S.d[t.key])||a.find(t=>!S.d[t.key])};
+const brandSel=()=>`<div><label for="brand">Jaký máte telefon?</label><select id="brand"><option value="">Vyberte značku</option>${Object.entries(BR).map(([k,n])=>`<option value="${k}" ${k===S.b?'selected':''}>${n}</option>`).join('')}</select></div>`;
+function home(){
+ if(!S.b)return v.innerHTML=`<h1 tabindex="-1">Jaký máte telefon?</h1><p class="lead">Značka bývá napsaná na zadní straně. Nakousnuté jablko znamená iPhone.</p><ul class="list">${Object.entries(BR).map(([k,n])=>`<li><button class="key row" data-b="${k}" style="width:100%;text-align:left"><b>${n}</b></button></li>`).join('')}</ul><p class="lead">Nevíte? Zvolte „Jiný dotykový“. Značku můžete kdykoli změnit.</p>`;
+ const a=tasks(),n=a.filter(t=>S.d[t.key]).length,x=nextT();
+ v.innerHTML=`<div class="start"><section class="lcd"><h1 tabindex="-1">${x?'Co nastavíme teď?':'Máte nastaveno všechno'}</h1>
+ <div><div class="bar"><i style="width:${n/a.length*100}%"></i></div>Hotovo ${n} z ${a.length}</div>
+ ${x?`<a class="key go" href="#${x.key}" style="display:block">Další krok: ${x.n}</a>`:''}
+ <a class="key ai" href="#poradce">Zeptat se AI poradce</a>
+ <div><label for="hledat">Co potřebujete?</label><input id="hledat" type="search" placeholder="třeba budík nebo Wi-Fi" autocomplete="off"></div>
+ ${brandSel()}<a href="#karta" style="color:inherit;font-weight:800;min-height:44px;display:flex;align-items:center">Moje karta: kontakty a léky</a></section>
+ <section id="pad" aria-label="Témata"></section></div>`;
+ $('hledat').value=S.q;pad();
+}
+function pad(){
+ const q=norm(S.q.trim());
+ if(q){const r=tasks().filter(t=>norm([t.n,t.y,t.o.n,t.o.d,steps(t).join(' ')].join(' ')).includes(q)).sort((a,b)=>norm(b.n).includes(q)-norm(a.n).includes(q));
+  $('pad').innerHTML=r.length?`<ul class="list" style="margin:0">${r.map(row).join('')}</ul>`:'<p>Nic jsme nenašli. Zkuste jedno kratší slovo, třeba „písmo“.</p>';return}
+ $('pad').innerHTML=`<div class="pad">${T.map(o=>{const k=o.k.filter(steps),d=k.filter(t=>S.d[o.id+'-'+t.id]).length;return k.length?`<a class="key ${d===k.length?'full':''}" href="#${o.id}"><div class="top"><svg viewBox="0 0 24 24" aria-hidden="true">${o.i}</svg><span aria-label="hotovo ${d} z ${k.length}">${d===k.length?'✓':d+'/'+k.length}</span></div><div><b>${o.n}</b><br><small>${o.d}</small></div></a>`:''}).join('')}</div>`;
+}
+function topic(o){v.innerHTML=`<a class="back" href="#start">Zpět na všechna témata</a><h1 tabindex="-1">${o.n}</h1><ul class="list">${tasks().filter(t=>t.o.id===o.id).map(row).join('')}</ul>`}
+function task(t){
+ const s=steps(t),tk=S.t[t.key]||(S.t[t.key]=[]),a=tasks(),nx=a[a.findIndex(x=>x.key===t.key)+1],done=S.d[t.key];
+ v.innerHTML=`<a class="back" href="#${t.o.id}">Zpět na: ${t.o.n}</a><h1 tabindex="-1">${t.n}</h1><p class="lead">${t.y}</p>
+ <div class="acts" style="margin-top:14px"><button class="key" id="read">Přečíst nahlas</button></div>
+ <div class="sheet">${t.w?`<p class="warn">${t.w}</p>`:''}<p>Co jste udělali, to klepnutím odškrtněte.</p>
+ <ol class="steps">${s.map((x,i)=>`<li><button data-i="${i}" aria-pressed="${!!tk[i]}" class="${tk[i]?'on':''}"><i class="tick" style="font-style:normal">${tk[i]?'✓':i+1}</i><span>${fmt(x)}</span></button></li>`).join('')}</ol>
+ ${t.t?`<p class="hint">${t.t}</p>`:''}
+ ${t.q&&S.b!=='btn'?`<p class="hint"><b>Vidíte to jinak?</b> Otevřete v telefonu Nastavení, najděte lupu nebo políčko Hledat a napište <mark>${t.q}</mark>. Telefon vás zavede na správné místo.</p>`:''}<button class="key ai" id="askai">Nejde mi to, zeptat se AI</button></div>
+ <div class="acts"><button class="key go" id="ok">${done?'Vrátit: ještě nemám hotovo':'Mám hotovo'}</button>${nx?`<a class="key" href="#${nx.key}">${nx.o.id===t.o.id?'Další':nx.o.n}: ${nx.n}</a>`:''}</div>`;
+ $('read').onclick=()=>{
+  if(!('speechSynthesis' in window))return say('Tento prohlížeč neumí číst nahlas.');
+  if(speechSynthesis.speaking){hush();$('read').textContent='Přečíst nahlas';return}
+  const all=[t.n,t.w,...s.map((x,i)=>`Krok ${i+1}. ${bare(x)}`),t.t].filter(Boolean),cz=speechSynthesis.getVoices().find(x=>/^cs/i.test(x.lang));
+  const b=$('read');let begun=false;
+  all.forEach((x,i)=>{const u=new SpeechSynthesisUtterance(x);u.lang='cs-CZ';u.rate=.85;if(cz)u.voice=cz;u.onstart=()=>begun=true;if(i===all.length-1)u.onend=()=>b.textContent='Přečíst nahlas';speechSynthesis.speak(u)});
+  b.textContent='Zastavit čtení';setTimeout(()=>{if(!begun){hush();b.textContent='Přečíst nahlas';say('Čtení se nespustilo. Zkuste stránku otevřít v Chromu nebo Safari.')}},4000)};
+ $('askai').onclick=()=>{S.a='Nejde mi „'+t.n+'“. Na displeji vidím: ';location.hash='poradce'};
+ $('ok').onclick=()=>{if(done){delete S.d[t.key];S.t[t.key]=[];save();task(t);return}
+  S.d[t.key]=1;save();hush();say('Výborně, hotovo: '+t.n);location.hash=t.o.id};
+ v.querySelectorAll('.steps button').forEach(b=>b.onclick=()=>{const i=+b.dataset.i,on=tk[i]=!tk[i];b.className=on?'on':'';b.setAttribute('aria-pressed',on);b.firstChild.textContent=on?'✓':i+1});
+}
+function card(){
+ v.innerHTML=`<a class="back" href="#start">Zpět na všechna témata</a><h1 tabindex="-1">Moje karta</h1><p class="lead">Údaje zůstávají jen v tomto prohlížeči a mohou se časem smazat. Opište si je na papír a noste v peněžence. Hesla ani PIN sem nepište.</p>
+ <div class="sheet cols">${CF.map(([k,n])=>`<div class="${/leky|alergie/.test(k)?'w':''}"><label for="c-${k}"><b>${n}</b></label>${/leky|alergie/.test(k)?`<textarea id="c-${k}" rows="3"></textarea>`:`<input id="c-${k}" autocomplete="off">`}</div>`).join('')}</div>
+ <div class="acts"><button class="key go" id="copy">Zkopírovat kartu</button></div><p class="lead">Zkopírovaný text pak vložte do zprávy a pošlete blízkému.</p>`;
+ CF.forEach(([k])=>{const e=$('c-'+k);e.value=S.c[k]||'';e.oninput=()=>{S.c[k]=e.value;save()}});
+ $('copy').onclick=async()=>{const t=CF.filter(([k])=>S.c[k]).map(([k,n])=>n+': '+S.c[k]).join('\n');if(!t)return say('Karta je zatím prázdná.');
+  try{await navigator.clipboard.writeText(t);say('Zkopírováno. Ve zprávě podržte prst a zvolte Vložit.')}catch(e){say('Kopírování se nepovedlo. Opište si kartu na papír.')}};
+}
+const SUG=['Proč mi telefon nezvoní?','Přišla mi divná SMS o balíku','Jak pošlu fotku vnučce?','Telefon je najednou v angličtině'];
+let sample=null,busy=null;
+const talk=()=>S.m.map((m,i)=>`<p class="${m.role==='user'?'me':'ans'}">${m.role==='user'?esc(m.content):fmt(m.content.replace(/\*\*/g,''))}</p>${m.role==='assistant'?`<button class="plain" data-say="${i}">Přečíst odpověď</button>`:''}`).join('');
+function advisor(){
+ v.innerHTML=`<a class="back" href="#start">Zpět na všechna témata</a><h1 tabindex="-1">AI poradce</h1><p class="lead">Napište vlastními slovy, co potřebujete. Poradím pro: <b>${BR[S.b]}</b>. Odpovídá umělá inteligence a může se splést. Nepište sem hesla, PIN ani číslo karty.</p>
+ <div class="talk" id="talk" aria-live="polite">${talk()}</div>
+ ${S.m.length?'':`<div class="sug">${SUG.map(x=>`<button class="key" data-q="${x}">${x}</button>`).join('')}</div>`}
+ <form class="ask" id="ask"><label for="otazka">Na co se chcete zeptat?</label><textarea id="otazka" rows="3" placeholder="Psát nemusíte, na klávesnici klepněte na mikrofon a mluvte."></textarea><button class="key go" id="send">Zeptat se</button></form>
+ ${S.m.length?'<button class="plain" id="fresh" style="margin-top:16px">Začít nový rozhovor</button>':''}`;
+ const q=$('otazka');q.value=S.a;q.oninput=()=>S.a=q.value;
+ $('ask').onsubmit=e=>{e.preventDefault();ask(q.value)};
+ v.querySelectorAll('[data-q]').forEach(b=>b.onclick=()=>ask(b.dataset.q));
+ v.querySelectorAll('[data-say]').forEach(b=>b.onclick=()=>{if(!('speechSynthesis' in window))return say('Tento prohlížeč neumí číst nahlas.');if(speechSynthesis.speaking)return hush();
+  for(const x of bare(S.m[b.dataset.say].content).split(/\n+/).filter(Boolean)){const u=new SpeechSynthesisUtterance(x);u.lang='cs-CZ';u.rate=.85;speechSynthesis.speak(u)}});
+ if($('fresh'))$('fresh').onclick=()=>{busy?.abort();busy=null;S.m=[];S.a='';advisor()};
+}
+const rules=()=>`Jsi trpělivý poradce v české aplikaci „Nastavíme mobil“ pro seniory. Uživatel má telefon: ${BR[S.b]}.
+Odpovídej česky, vykej, krátkými větami, bez cizích slov a bez zdrobnělin. Nejvýš 6 číslovaných kroků, každý na novém řádku, v každém jedna činnost. Názvy tlačítek dávej do hranatých závorek, třeba [Nastavení]. Nepoužívej jiné formátování ani emoji.
+Když není jasné, co se děje, polož jednu jednoduchou otázku. Když si názvem v nabídce nejsi jistý, řekni to a poraď hledání lupou v Nastavení. Nevymýšlej funkce.
+Nikdy nechtěj heslo, PIN, kód z SMS ani číslo karty. Když je v dotazu banka, policie, peníze, cizí hovor, odkaz nebo vzdálený přístup, začni bezpečností: zavěsit, na nic neklepat, zavolat bance na číslo z karty, policie 158. Když jde o zdraví v ohrožení, řekni hned volat 155. Nedoporučuj dávky léků.
+Radíš jen s telefonem a bezpečím při jeho používání. Ostatní zdvořile odmítni jednou větou.
+Ověřené návody z aplikace pro tento telefon, drž se jich, když se hodí:
+${tasks().map(t=>t.n+': '+steps(t).join(' ')+(t.w?' POZOR: '+t.w:'')).join('\n')}`;
+async function ask(text){
+ text=text.trim();if(!text||busy)return;
+ if(!sample)return say('AI poradce tu teď není dostupný. Zkuste hledání na hlavní stránce.');
+ hush();const c=busy=new AbortController(),here=()=>location.hash==='#poradce'&&busy===c;
+ S.m.push({role:'user',content:text});S.a='';advisor();
+ const p=document.createElement('p');p.className='ans';p.textContent='Přemýšlím…';$('talk').append(p);p.scrollIntoView({block:'center'});$('send').disabled=true;
+ const h=S.m.slice(-9);while(h[0].role!=='user')h.shift();
+ const msgs=h.map((m,i)=>i?{...m}:{role:'user',content:rules()+'\n\nDotaz uživatele: '+m.content});
+ try{const r=await sample(msgs,{signal:c.signal,cache:false,modelTier:'default',onText:({text})=>{p.innerHTML=fmt(text.replace(/\*\*/g,''))}});
+  if(busy!==c)return;const was=here();busy=null;S.m.push({role:'assistant',content:r.text});if(was)advisor()}
+ catch(e){if(busy!==c)return;const was=here();busy=null;S.m.pop();S.a=text;if(was)advisor();
+  say(e?.code==='rate_limited'?'Poradce má teď moc dotazů. Zkuste to za chvíli.':e?.code==='not_granted'?'Poradce potřebuje vaše povolení. Otázka zůstala napsaná.':'Odpověď se nepovedla. Otázka zůstala napsaná, zkuste to znovu.')}
+}
+function route(first){
+ hush();const h=location.hash.slice(1),o=T.find(x=>x.id===h);
+ if(h==='karta')card();
+ else if(!S.b)home();
+ else if(h==='poradce')advisor();
+ else{const t=tasks().find(x=>x.key===h);if(t)task(t);else if(o&&o.k.some(steps))topic(o);else home()}
+ if(first!==true){scrollTo(0,0);v.querySelector('h1')?.focus({preventScroll:true})}
+}
+v.addEventListener('click',e=>{const b=e.target.closest('[data-b]');if(b){S.b=b.dataset.b;save();route()}});
+v.addEventListener('change',e=>{if(e.target.id==='brand'&&e.target.value){S.b=e.target.value;S.t={};save();home();say('Návody jsou teď pro: '+BR[S.b])}});
+v.addEventListener('input',e=>{if(e.target.id==='hledat'){S.q=e.target.value;pad()}});
+$('sizes').onclick=e=>{const b=e.target.closest('button');if(b){S.z=+b.dataset.z;save();sizes()}};
+const rst=()=>{$('rst').innerHTML='<button class="plain" id="reset">Začít znovu od nuly</button>';$('reset').onclick=()=>{$('rst').innerHTML='<p>Smazat odškrtnuté návody a vybranou značku? Moje karta zůstane.</p><button class="plain" id="yes">Ano, začít znovu</button> <button class="plain" id="no">Ne, nechat</button>';$('no').onclick=rst;$('yes').onclick=()=>{S.d={};S.t={};S.b='';S.q='';save();rst();location.hash='start';route()}}};
+addEventListener('hashchange',route);
+Promise.resolve(window.claude?.use?.('sample')).then(x=>{sample=x;if(x)document.documentElement.classList.add('hasai')}).catch(()=>{});
+const hot=window.claude?.hot;hot?.snapshot?.(()=>S);
+const start=d=>{try{merge(JSON.parse(localStorage.getItem(KEY)))}catch(e){}merge(d);sizes();rst();route(true)};
+hot?.ready?hot.ready(start):start(hot?.data);
+}
+</script></body></html>
